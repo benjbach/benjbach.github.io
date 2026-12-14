@@ -22,11 +22,6 @@ img[alt~="people"] {
 	width: 150px;
 }
 
-img.pubImage{
-	border: solid 1px #eee;
-	border-radius: 2px;
-}
-
 .menu {
 	list-style-type: none;
 	width: 100%;
@@ -53,23 +48,76 @@ img.pubImage{
 	display: inline-block;
 }
 
+.publication-filter {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem;
+	margin: 0 0 1.5rem;
+}
+
+.publication-filter-label {
+	margin-right: 0.2rem;
+}
+
+.publication-tag-button {
+	font: inherit;
+	color: inherit;
+	font-size: 0.85rem;
+	line-height: 1.3;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+	text-decoration: underline;
+}
+
+.publication-tag-button[aria-pressed="true"] {
+	color: #222;
+	font-weight: 700;
+}
+
+.publication-tag-button:focus-visible {
+	outline: 2px solid #267cb9;
+	outline-offset: 2px;
+}
+
 .pubWrapper {
 	display: grid;
+	grid-template-columns: 25% 1fr;
 	grid-column-gap: 40px;
 	margin-bottom: 20px;
 }
 
-.pubWrapper {
-	grid-template-columns: 25% 1fr;
+.pubImage {
+	grid-column: 1;
 }
 
-.pubImage,
-.personImage {
-	grid-column: 1;
+.pubImage img {
+	width: 100%;
+	border: 1px solid #eee;
+	border-radius: 2px;
 }
 
 .pubText {
 	grid-column: 2;
+}
+
+.publication-title {
+	color: #222;
+}
+
+.publication-award {
+	padding: 0.2rem 0.4rem;
+	border-radius: 3px;
+	background: #fff3cd;
+	color: #6b5100;
+	font-weight: 700;
+}
+
+.pubWrapper[hidden],
+.publication-year[hidden] {
+	display: none !important;
 }
 
 /*make content section wider*/

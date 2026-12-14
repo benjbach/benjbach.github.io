@@ -1,31 +1,18 @@
-# Bio
+---
+layout: default
+permalink: /bach.html
+---
 
-Benjamin is a Research Director at the [Bivwac Group](https://www.bivwac.fr), [Inria](https://www.inria.fr/en) (France). His research focuses on making data visualization more effective and usable, which includes creating and evaluating interactive visualizations for complex datasets (e.g., networks and temporal data) and researching methods to effectively communicate and present data. Many of his projects involve interdisciplinary collaborations with researchers in neuroscience, history, archeology, law, and biology.
+# Benjamin Bach
 
-Benjamin was named Significant New Researcher by the IEEE VIS conference (2021) and Eurographics Young Researcher (2019). His PhD received a VGTC Best Thesis honorable mention award (2014).
-
-### Research 
+## Research 
 
 His **research is in data visualization, human-computer interaction (HCI), data-driven storytelling, immersive analytics, and visualization education** with the goal to design novel and effective data visualization interfaces to support people in exploring and explaining data as well as to educate people in creating and using (interactive) data visualizations. As people require new ways to make sense out of the ever increasing availability and complexity of data and computational models, interactive visual representations of data are a necessary means to check data quality, observe patterns and outliers, and engage with models.
 
 Benjamin designs and studies data visualization interfaces across a range of media and domains. He is working across fields with **biologists, neuroscientists, public health advisers, clinicians, archaeologists, historians, social scientists, illustrators, and peace researchers**. He observes problems in the use and creation of visualizations, then explores and prototypes solutions, deploys prototypes among a stakeholder group, and studies the impact and effectiveness of these new solutions. In many projects, he learns from real-world problems and domain experts. He aims to solve specific problems through design and rapid prototyping. Then, describe that problem as a general research problem in visualization or HCI (e.g., as a problem in visualizing relationships or spatio-temporal data) and generalize my solutions to other domains and data sets.
 
-### Methods
+## Methods
 His methods draw from a range of **methodologies** including requirement analysis, focus groups, workshops, co-design sessions, user interface design, rapid and agile prototyping, system building, quantitative lab studies, qualitative data collection, and longitudinal studies. I create interactive visualizations on screens, in mixed and virtual reality, physical data models, as well as hybrids of these technologies.
-
-
-
-## Research areas
-
-* [Dashboards (learning analytics, health, public, energy, ... )](projects/covid19_vis.html)
-* [Network Visualization](projects/networks.html)
-* [Visualization of spatio and temporal data](projects/geographic.html)
-* [Data-driven storytelling](projects/data_comics.html)
-* [Visualization in Augmented and Virtual Reality (Immersive Analytics)](projects/immersive_analytics.html)
-* [Visualization Literacy and Education in visualization](projects/education.html)
-* [Peace and conflict analysis](projects/peace_analytics.html)
-* [Engagement with Visualization](projects/engagement.html)
-
 
 ## Short Bio 
 
@@ -68,11 +55,3 @@ For detailed info, please see my [full CV](https://docs.google.com/document/d/1V
 1. Valentin Edelsbrunner (since 2024)
 1. Nuoting Shen (since 2026)
 1. Clemens Reinhard (since 2026)
-
-
-<!-- ## Researh 
-
-{% for project in site.projects %}
-{% include projectpreview.html item=project %}
-{% endfor %}
- -->

@@ -1,0 +1,23 @@
+{% assign grouped = site.data.publications | group_by: 'year' %}
+{% assign tag_string = '' %}{% for publication in site.data.publications %}{% assign publication_tag_list = publication.tags | split: ',' %}{% for tag in publication_tag_list %}{% assign clean_tag = tag | strip %}{% if clean_tag != '' %}{% assign tag_string = tag_string | append: clean_tag | append: '||' %}{% endif %}{% endfor %}{% endfor %}{% assign publication_tags = tag_string | split: '||' | uniq | sort %}
+{% assign sorted_tag_string = '' %}{% for tag in publication_tags %}{% assign tag_count = 0 %}{% for publication in site.data.publications %}{% assign publication_tag_list = publication.tags | split: ',' %}{% for publication_tag in publication_tag_list %}{% assign clean_publication_tag = publication_tag | strip %}{% if clean_publication_tag == tag %}{% assign tag_count = tag_count | plus: 1 %}{% break %}{% endif %}{% endfor %}{% endfor %}{% assign inverted_count = 999 | minus: tag_count %}{% assign sort_key = inverted_count | prepend: '000' | slice: -3, 3 %}{% assign sorted_tag_string = sorted_tag_string | append: sort_key | append: '::' | append: tag | append: '||' %}{% endfor %}{% assign sorted_tag_entries = sorted_tag_string | split: '||' | sort %}
+
+{% if publication_tags.size > 0 %}
+<div class="publication-filter" role="group" aria-label="Filter publications by tag">
+  <button class="publication-tag-button" type="button" data-publication-tag-filter="all" aria-pressed="true">All tags</button>
+  {% for tag_entry in sorted_tag_entries %}{% assign tag_parts = tag_entry | split: '::' %}{% assign tag_sort_key = tag_parts[0] %}{% assign tag = tag_parts[1] %}{% assign tag_count = 999 | minus: tag_sort_key %}
+  <button class="publication-tag-button" type="button" data-publication-tag-filter="{{ tag | escape }}" aria-pressed="false">{{ tag | escape }} ({{ tag_count }})</button>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% for yr in grouped %}
+<div class="publication-year" data-publication-year="{{ yr.name | escape }}">
+<h2>{{ yr.name }}</h2>
+{% for item in yr.items %}
+{% include publication.html item=item %}
+{% endfor %}
+</div>
+{% endfor %}
+
+<script src="{{ '/assets/js/publication-filter.js' | relative_url }}" defer></script>

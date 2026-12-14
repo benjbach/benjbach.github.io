@@ -1,3 +1,8 @@
+---
+layout: default
+permalink: /hdr.html
+---
+
 # Benjamin Bach's Habilitation (HDR)
 _This page is for jury members only, please do not circulate_.
 

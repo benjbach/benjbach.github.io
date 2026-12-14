@@ -61,6 +61,8 @@ Small to medium content changes that only concern one or a few files can easily 
 - Open a command line in that folder, run `bundle install` then `bundle exec jekyll serve`
 - The website should now be available at `localhost:4000`
 
-Alternatively, you can run Jekyll inside docker using:
+Alternatively, run the site in Docker with Docker Compose:
 
-    docker run -v "$(pwd):/srv/jekyll" -it --entrypoint sh jekyll/builder -c "bundle install && bundle exec jekyll build"
+    docker compose up --build
+
+The site will be available at `http://localhost:4000`. Compose mounts the project into the container, so source changes are picked up automatically. Stop the server with `Ctrl+C`, or run `docker compose down` from another terminal.

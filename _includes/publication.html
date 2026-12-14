@@ -1,44 +1,30 @@
-<div class="pubWrapper">
+<div class="pubWrapper" data-publication-tags="{{ include.item.tags | escape }}">
   <div class="pubImage">
-
     {% if include.item.img %}
     <img class="pubImage"
-      src="figures/{{ include.item.img }}"
-      alt="{{ include.item.img_alt }}" />
+      src="{{ '/figures/' | append: include.item.img | relative_url }}"
+      alt="{{ include.item.img_alt | default: include.item.title | escape }}" />
     {% endif %}
-
   </div>
 
   <div class="pubText">
     <p>
-      <b style="color:black;margin-bottom: 10px;">{{ include.item.title }}</b>
-      </br>
-      {{ include.item.authors }}.
-      </br>
-      <i>{{ include.item.journal_conf }} ({{ include.item.year}})</i> 
-      </br>
-      
-      {% if include.item.paperlink %}
-      <a
-        href="{{ include.item.paperlink }}"
-        target="_blank"
-        >[PAPER]</a
-      >
-      {% endif %}
-
-      {% if include.item.weblink %}
-      <a href="{{ include.item.weblink }}" target="_blank">[WEB]</a>
-      {% endif %} 
-
-      {% if include.item.videolink %}
-      <a href="{{ include.item.videolink }}" target="_blank">[VIDEO]</a>
-      {% endif %} 
-      
+      <b class="publication-title">{{ include.item.title }}</b><br />
+      {{ include.item.authors }}.<br />
+      <i>{{ include.item.journal_conf }} ({{ include.item.year }})</i><br />
       {% if include.item.awards %}
-      <span style="font-weight: bold; text-transform: uppercase">
-        {{ include.item.awards }}
-      </span>
+      <span class="publication-award">{{ include.item.awards }}</span><br />
+      {% endif %}
+      {% if include.item.paperlink %}
+      <a href="{{ include.item.paperlink }}" target="_blank" rel="noopener">[PAPER]</a>
+      {% endif %}
+      {% if include.item.weblink %}
+      <a href="{{ include.item.weblink }}" target="_blank" rel="noopener">[WEB]</a>
+      {% endif %}
+      {% if include.item.videolink %}
+      <a href="{{ include.item.videolink }}" target="_blank" rel="noopener">[VIDEO]</a>
       {% endif %}
     </p>
+
   </div>
 </div>
