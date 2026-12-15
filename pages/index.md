@@ -1,6 +1,7 @@
 ---
 layout: default
 permalink: /
+topic_filter: true
 ---
 
 # Bio

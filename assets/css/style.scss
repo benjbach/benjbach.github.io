@@ -4,7 +4,7 @@
 @import "{{ site.theme }}";
 
 body {
-	font-family: "Poppins", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-family: "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	color: rgb(96, 96, 96);
 }
 
@@ -48,36 +48,70 @@ img[alt~="people"] {
 	display: inline-block;
 }
 
-.publication-filter {
+.topic-filter {
+	margin-top: 0.8rem;
+	max-height: 36vh;
+	overflow-y: auto;
+}
+
+.topic-filter-buttons {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: center;
-	gap: 0.4rem;
-	margin: 0 0 1.5rem;
+	align-items: baseline;
+	column-gap: 0.5rem;
+	row-gap: 0.2rem;
 }
 
-.publication-filter-label {
-	margin-right: 0.2rem;
-}
-
-.publication-tag-button {
+.topic-filter-button {
 	font: inherit;
-	color: inherit;
-	font-size: 0.85rem;
+	color: #000;
+	font-size: 0.8rem;
 	line-height: 1.3;
 	padding: 0;
 	border: 0;
 	background: transparent;
 	cursor: pointer;
-	text-decoration: underline;
+	text-decoration: none;
 }
 
-.publication-tag-button[aria-pressed="true"] {
-	color: #222;
+.topic-filter-button[aria-pressed="true"] {
+	color: #000;
+}
+
+.topic-filter-weight-400 {
+	font-weight: 400;
+}
+
+.topic-filter-weight-500 {
+	font-weight: 500;
+}
+
+.topic-filter-weight-600 {
+	font-weight: 600;
+}
+
+.topic-filter-weight-700 {
 	font-weight: 700;
 }
 
-.publication-tag-button:focus-visible {
+.topic-filter-weight-800 {
+	font-weight: 800;
+}
+
+.topic-filter-button[data-publication-glow="strong"] {
+	text-shadow: 0 0 5px rgba(255, 132, 0, 0.82), 0 0 10px rgba(255, 195, 0, 0.48);
+}
+
+.topic-filter-button[data-publication-glow="soft"] {
+	text-shadow: 0 0 3px rgba(255, 175, 45, 0.42);
+}
+
+.topic-filter-count {
+	color: #aaa;
+	text-shadow: none;
+}
+
+.topic-filter-button:focus-visible {
 	outline: 2px solid #267cb9;
 	outline-offset: 2px;
 }
