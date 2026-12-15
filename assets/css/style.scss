@@ -49,7 +49,7 @@ img[alt~="people"] {
 }
 
 .topic-filter {
-	margin-top: 0.8rem;
+	margin-top: 4rem;
 	max-height: 36vh;
 	overflow-y: auto;
 }
@@ -106,6 +106,10 @@ img[alt~="people"] {
 	text-shadow: 0 0 3px rgba(255, 175, 45, 0.42);
 }
 
+.topic-filter-button[data-publication-glow="none"] {
+	text-shadow: none;
+}
+
 .topic-filter-count {
 	color: #aaa;
 	text-shadow: none;
@@ -150,7 +154,8 @@ img[alt~="people"] {
 }
 
 .pubWrapper[hidden],
-.publication-year[hidden] {
+.publication-year[hidden],
+.publication-year > h2[hidden] {
 	display: none !important;
 }
 

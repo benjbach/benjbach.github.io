@@ -25,7 +25,13 @@ Before joining Inria in 2024, Benjamin was an
 
 Benjamin is an active member of the programme and organization committees of the primar venues for visualization (IEEE VIS) and human-computer interaction (ACM CHI). He is a co-founder of the Edinburgh Data Vis meetup with more than 1500 participants. 
 
-For detailed info, please see my [full CV](https://docs.google.com/document/d/1V34l5E9IV3wHo-w2x0EcfN0MCSCnHrdICZ0KQdD5gnA/edit?usp=sharing).
+## Contact and Profiles
+
+[*benjamin.bach@inria.fr*](mailto:benjamin.bach@inria.fr)\
+[*Google Scholar*](https://scholar.google.com/citations?hl=en&user=dXbz4FgAAAAJ)\
+[*LinkedIn*](https://www.linkedin.com/in/benjamin-bach-4538a07b/?originalSubdomain=uk)\
+[*OrcID: 0000-0002-9201-7744*](https://orcid.org/0000-0002-9201-7744)\
+[*Full CV*](https://docs.google.com/document/d/1V34l5E9IV3wHo-w2x0EcfN0MCSCnHrdICZ0KQdD5gnA/edit?usp=sharing)
 
 
 ## Theses

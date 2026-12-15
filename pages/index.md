@@ -12,6 +12,6 @@ Benjamin was named Significant New Researcher by the IEEE VIS conference (2021) 
 
 [More about](bach.md)
 
-# Publications
+<h1 id="publications-title">Publications</h1>
 
 {% include publication-list.html %}
