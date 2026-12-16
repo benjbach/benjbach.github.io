@@ -27,6 +27,16 @@
           33400 Talence, France 
       </p>
 
+      {% if page.sidebar_bio %}
+      <p class="sidebar-bio">
+        Benjamin is a senior researcher (Director de Recherche) at the <a href="https://www.bivwac.fr">Bivwac Group</a>, <a href="https://www.inria.fr/en">Inria</a> (France). His research focuses on <b>making data visualization more effective and usable</b>, which includes creating and evaluating interactive visualizations for complex datasets (e.g., networks and temporal data) and researching methods to effectively communicate and present data. Many of his projects involve interdisciplinary collaborations with researchers in neuroscience, history, economics, archeology, law, and biology as well as organizations such as NASA and the Edinburgh Climate Change Institute.<br/>
+        <br/>
+        Benjamin was named <b>Significant New Researcher</b> by the IEEE VIS conference (2021) and <b>Eurographics Young Researcher</b> (2019). His PhD received a VGTC <b>Best Thesis honorable mention</b> award (2014).<br/> 
+        <br/>
+        <a href="{{ '/bach.html' | relative_url }}">More about</a>.
+      </p>
+      {% endif %}
+
       <p>
         <b>
           <!-- <a href="/teaching">Teaching</a><br/> -->
@@ -34,10 +44,6 @@
         </b>
       </p>
 
-      {% if page.topic_filter %}
-      {% include topic-filter.html %}
-      {% endif %}
-        
         <!-- add navigation -->
         
 

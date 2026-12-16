@@ -49,9 +49,18 @@ img[alt~="people"] {
 }
 
 .topic-filter {
-	margin-top: 4rem;
+	margin-top: 1.5rem;
+	margin-bottom: 3rem;
 	max-height: 36vh;
 	overflow-y: auto;
+}
+
+#publications-title {
+	margin-bottom: 0;
+}
+
+.sidebar-bio {
+	font-size: 0.8em;
 }
 
 .topic-filter-buttons {
@@ -67,11 +76,15 @@ img[alt~="people"] {
 	color: #000;
 	font-size: 0.8rem;
 	line-height: 1.3;
-	padding: 0;
+	padding: 3;
 	border: 0;
 	background: transparent;
 	cursor: pointer;
 	text-decoration: none;
+}
+
+.topic-filter-button[data-publication-tag-filter="all"] {
+	text-decoration: underline;
 }
 
 .topic-filter-button[aria-pressed="true"] {
