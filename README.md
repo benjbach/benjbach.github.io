@@ -14,12 +14,6 @@ To add a new group member, edit the [`_data/people.json`](_data/people.json) fil
 
 To add a masters student or alumnus, edit the [`people.md`](./people.md) file.
 
-## Adding a project
-
-To add a new project page, create a new `.md` file in [`\_projects/](./_projects).
-
-You can also edit [`_config.yml`](./_config.yml) to set the order in which projects are listed on the homepage; projects without a specified position will appear at the end of the list.
-
 ## Updating news
 
 To update the news displayed on the homepage, edit the [`news.md`](news.md) file. Add new items at the top of the list, since they are displayed in the order shown in the file.

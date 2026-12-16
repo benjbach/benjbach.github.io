@@ -1,4 +1,5 @@
-<!DOCTYPE html>  
+<!DOCTYPE html>
+<html lang="en">
   <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -12,15 +13,16 @@
     <![endif]-->
   </head>
   <body>
-    <div class="wrapper">
+    <div class="wrapper{% if page.topic_filter %} topic-workspace{% endif %}">
       <header>
         <p><img style="border-radius: 50%" 
           src="/design/bach.png" 
           width="130px" style="float: right;"/>
 
-        <p style="font-size: 20px; color: black; margin-bottom: 10px;"><b>Benjamin Bach</b>, PhD, HDR</p>
+        <p style="font-size: 20px; color: black; margin-bottom: 10px;"><b>Benjamin Bach</b><br/>
+          PhD, HDR</p>
         <p>
-          <b>Research Director</b><br/>
+          <b>Senior Researcher /<br/> Directeur de Recherche</b><br/>
           Inria, France<br/>
           <a href="https://bivwac.fr">Bivwac team</a><br/>
           200 Av. de la vieille Tour<br/>
@@ -29,7 +31,7 @@
 
       {% if page.sidebar_bio %}
       <p class="sidebar-bio">
-        Benjamin is a senior researcher (Director de Recherche) at the <a href="https://www.bivwac.fr">Bivwac Group</a>, <a href="https://www.inria.fr/en">Inria</a> (France). His research focuses on <b>making data visualization more effective and usable</b>, which includes creating and evaluating interactive visualizations for complex datasets (e.g., networks and temporal data) and researching methods to effectively communicate and present data. Many of his projects involve interdisciplinary collaborations with researchers in neuroscience, history, economics, archeology, law, and biology as well as organizations such as NASA and the Edinburgh Climate Change Institute.<br/>
+        Benjamin is a resercher in <b>data visualization and human-computer interaction</b>.He is a Senior Researcher (Director de Recherche) at the <a href="https://www.bivwac.fr">Bivwac Group</a>, <a href="https://www.inria.fr/en">Inria</a> (France). His research focuses on <b>making data visualization more effective and usable</b>, which includes creating and evaluating interactive visualizations for complex datasets (e.g., networks and temporal data) and researching methods to effectively communicate and present data. Many of his projects involve interdisciplinary collaborations with researchers in neuroscience, history, economics, archeology, law, and biology as well as organizations such as NASA and the Edinburgh Climate Change Institute.<br/>
         <br/>
         Benjamin was named <b>Significant New Researcher</b> by the IEEE VIS conference (2021) and <b>Eurographics Young Researcher</b> (2019). His PhD received a VGTC <b>Best Thesis honorable mention</b> award (2014).<br/> 
         <br/>
@@ -40,7 +42,6 @@
       <p>
         <b>
           <!-- <a href="/teaching">Teaching</a><br/> -->
-          <!-- <a href="/projects">Tools & Software</a><br/> -->
         </b>
       </p>
 
@@ -50,9 +51,22 @@
      
 
       </header>
+      {% if page.topic_filter %}
+      <div class="topic-panels">
+        <div class="topics-panel">
+          <h1>Projects</h1>
+          <p>Lists current and past projects, research topics, and highlights. Click on a title to filter the publications on the right.</p>
+          {% include project-list.html %}
+        </div>
+        <div class="publications-panel">
+          {{ content }}
+        </div>
+      </div>
+      {% else %}
       <section>
         {{ content }}
       </section>
+      {% endif %}
       <footer>
         <p>
           <img height="30px" style="padding-right:20px;" src="assets/logos/inr_logo_rouge.svg" /><br/>

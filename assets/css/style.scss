@@ -59,8 +59,141 @@ img[alt~="people"] {
 	margin-bottom: 0;
 }
 
+.topic-workspace {
+	box-sizing: border-box;
+}
+
+.topic-workspace > header {
+	width: 243px;
+}
+
+.topic-panels {
+	box-sizing: border-box;
+	float: right;
+	width: calc(100% - 383px);
+	height: calc(100vh - 60px);
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 5rem;
+	row-gap: 2rem;
+}
+
+.topics-panel,
+.publications-panel {
+	min-width: 0;
+	min-height: 0;
+	overflow-y: auto;
+	padding-right: 0.5rem;
+}
+
+.topics-panel h1,
+.publications-panel > h1 {
+	margin-top: 0;
+}
+
+.project-item {
+	position: relative;
+	min-width: 0;
+	padding: 0.25rem;
+	margin-bottom: 0.5rem;
+}
+
+.project-image {
+	display: flex;
+	height: 140px;
+	align-items: center;
+	justify-content: center;
+}
+
+.project-image img {
+	display: block;
+	max-width: 100%;
+	max-height: 100%;
+	width: auto;
+	height: auto;
+	margin: 0;
+	object-fit: contain;
+	border-radius: 10px;
+}
+
+.project-list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: start;
+	gap: 0.65rem;
+}
+
+.project-details {
+	margin-top: 0.45rem;
+}
+
+.project-details h2 {
+	margin: 0 0 0.25rem;
+	font-size: 0.95rem;
+	line-height: 1.25;
+}
+
+.project-title {
+	display: block;
+	width: 100%;
+	padding: 0.3rem 0.4rem;
+	border: 0;
+	background: #111;
+	color: #fff;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.project-title:hover,
+.project-title:focus-visible {
+	text-decoration: underline;
+}
+
+.project-links {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.2rem;
+}
+
+.project-link {
+	position: relative;
+	display: inline-flex;
+	max-width: 100%;
+	align-items: center;
+	gap: 0.25rem;
+	color: #3f78a5;
+}
+
+.project-link svg {
+	flex: 0 0 auto;
+	width: 0.8rem;
+	height: 0.8rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.project-link-url {
+	font-size: 0.68rem;
+	line-height: 1.2;
+	overflow-wrap: anywhere;
+}
+
+.project-link:focus-visible {
+	outline: 2px solid #267cb9;
+	outline-offset: 2px;
+}
+
 .sidebar-bio {
 	font-size: 0.8em;
+	text-align: justify;
+	text-align-last: left;
+	hyphens: auto;
+	-webkit-hyphens: auto;
 }
 
 .topic-filter-buttons {
@@ -174,15 +307,16 @@ img[alt~="people"] {
 
 /*make content section wider*/
 .wrapper {
-	width: 1060px; /*originally 860px*/
+	width: 94%;
+	max-width: 1500px;
 }
 section {
-	width: 700px; /*originally 500px*/
+	width: calc(100% - 350px);
 }
 /*media query also needs to be +100px so this is all copied from theme*/
 /*need to copy in ALL media queries because they get overwritten with the edits here*/
 /*would probably be best to just fork the theme to do this properly - another time! */
-@media print, screen and (max-width: 1060px) {
+@media print, screen and (max-width: 1400px) {
 	div.wrapper {
 		width: auto;
 		margin: 0;
@@ -207,6 +341,18 @@ section {
 		margin: 0 0 20px;
 	}
 
+	.topic-workspace header {
+		width: auto;
+		padding-right: 0;
+	}
+
+	.topic-panels {
+		float: none;
+		width: auto;
+		height: 60vh;
+		margin: 0 0 20px;
+	}
+
 	header a small {
 		display: inline;
 	}
@@ -218,9 +364,20 @@ section {
 	}
 }
 
-@media print, screen and (max-width: 720px) {
+@media print, screen and (max-width: 1400px) {
 	header {
 		padding: 0;
+	}
+
+	.topic-panels {
+		height: auto;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1rem;
+	}
+
+	.topics-panel,
+	.publications-panel {
+		height: 40vh;
 	}
 
 	header ul,

@@ -1,3 +1,10 @@
-i,title,authors,year,img,partners,website,description,publications
-,Vistorian,"Benjamin Bach, Xinhuan Shu, Alexis Pister, Nathalie Henry Riche, Roland Fernandez, Emmanoulis Giannisakis, Bongshin Lee,  Jean-Daniel Fekete",2014,vistorian.png,"Inria, Microsoft",https://vistorian.github.io/vistorian/,"The Vistorian is an online tool for interactive exploration of dynamic, multivariate, and geographic networks. Main features include a wide range of different interactive network visualizations: node link diagrams, side-by-side views and parallel use of any of these visualizations. and a geocoding service that obtains geographic locations from placenames in your dataset.","66,87"
-,Living Repository,"Alexis Pister, Chrysoula Lamprinopoulou, Benjamin Bach",2023,livingRepository.png,EPIC Scotland,https://edinburgh-futures-institute.github.io/epiVis/,"LivingRepository is a dashboard project designed to study the bibliography of biological papers studying different strains of Influenza. The interface have been designed in collaboration with a epidemiologist, and aims to answer where are the main areas of studies of Influenza, who are the main actors studying this disease, and what are the common methodologies used in the bibliography",
+title,image,tags,links
+CollEcTIVE,projects-files/collective.png,,https://collectiveproject.github.io
+Visualization Badges,projects-files/badges.png,visualization badges,https://vis-badges.github.io/
+Visualization Atlases,projects-files/atlases.png,visualization atlases,"https://vis-atlas.github.io, https://ukcobenefitsatlas.net"
+Visualization Literacy and Education,projects-files/education.png,"visualization literacy, education",https://visualizationcheatsheets.github.io/
+Data comics for data-driven storytelling,projects-files/comics.png,data comics,"https://datacomics.github.io, https://statscomics.github.io"
+Immersive Visualization,figures/immersiveanalytics.png,immersive visualization,https://sites.google.com/view/dxr-vis?pli=1&authuser=0
+Interactive Network Visualization,projects-files/networkvis.png,network visualization,https://vistorian.net
+Visualizing Peace & Conflict,projects-files/peacevis.png,peace & conflict,https://peacerep.org/visualise-trends/
+Dashboard Design,projects-files/dashboards.png,dashboard,https://dashboarddesignpatterns.github.io/

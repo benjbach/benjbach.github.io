@@ -1,68 +1,27 @@
-<h2>
-	<a
-		href="{{ include.item.website }}"
-		style="font-weight: bold"
-		target="_blank"
-		>{{ include.item.title }}</a
-	>
-</h2>
-
-<img
-	src="/figures/{{ include.item.img }}"
-	alt="{{ include.item.img_alt }}"
-/>
-
-<p>
-	{{ include.item.authors }}.
-	({{ include.item.year}}).
-
-	<br>
-	{% if include.item.partners %}
-	Partners: <span style="font-weight: bold;"> {{ include.item.partners }}</span>
-	{% endif %}
-</p>
-
-<p>
-	{% if include.item.description %}
-	{{ include.item.description }}
-	{% endif %}
-</p>
-
-<p>
-	{% if include.item.publications %}
-		<h3>Publications</h3>
-		{% assign pubs = include.item.publications | split: "," %}
-
-		<!-- Convert to an array on integers -->
-		{% assign integers = "" | split: "" %}
-		{% for item in pubs %}
-		  {% assign num = item | plus: -2 %}
-		  {% assign integers = integers | push: num %}
-		{% endfor %}
-
-		{% for pInd in integers %}
-			{% assign pub = site.data.publications[pInd] %}
-
-			<div class="pubText">
-			<p>
-			<a
-				href="{{ pub.paperlink }}"
-				style="font-weight: bold"
-				target="_blank"
-				>{{ pub.title }}</a
-			>: {{ pub.authors }}.
-			<i>{{ pub.journal_conf }}.</i>
-			({{ pub.year}}). {% if pub.weblink %}
-			<a href="{{ pub.weblink }}" target="_blank">[WEB]</a>
-			{% endif %} {% if pub.videolink %}
-			<a href="{{ pub.videolink }}" target="_blank">[VIDEO]</a>
-			{% endif %}{% if pub.awards %}
-			<span style="font-weight: bold; text-transform: uppercase"
-				>{{ pub.awards }}</span>
-			{% endif %}
-			</p>
-			</div>
-
-		{% endfor %}
-	{% endif %}
-</p>
+<article class="project-item">
+  {% assign project_image = include.item.image | strip %}
+  {% if project_image != '' %}
+  <div class="project-image">
+    <img src="{{ project_image | relative_url }}" alt="{{ include.item.title | escape }}" />
+  </div>
+  {% endif %}
+  <div class="project-details">
+    <h2>
+      <button class="project-title" type="button" data-publication-project-filter="{{ include.item.tags | default: '' | escape }}" data-project-title="{{ include.item.title | escape }}">
+        {{ include.item.title | escape }}
+      </button>
+    </h2>
+    {% assign project_links = include.item.links | default: '' | split: ',' %}
+    <div class="project-links">
+      {% for link in project_links %}
+        {% assign clean_link = link | strip %}
+        {% if clean_link != '' %}
+        <a class="project-link" href="{{ clean_link | escape }}" target="_blank" rel="noopener" aria-label="Open {{ include.item.title | escape }}: {{ clean_link | escape }}" title="{{ clean_link | escape }}">
+          <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M10 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.7 1.7M14 10.5a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 19.2l1.7-1.7" /></svg>
+          <span class="project-link-url" aria-hidden="true">{{ clean_link | remove_first: 'https://' | remove_first: 'http://' | escape }}</span>
+        </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</article>
