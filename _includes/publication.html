@@ -10,8 +10,35 @@
   <div class="pubText">
     <p>
       <b class="publication-title">{{ include.item.title }}</b><br />
-      {{ include.item.authors }}.<br />
-      <i>{{ include.item.journal_conf }} ({{ include.item.year }})</i><br />
+      <span class="publication-authors">
+        {% assign authors_source = include.item.authors | replace: 'Chen, M, A. Abdul-Rahman, D. Archambaultc. J. Dykes. P. D. Ritsose, A. Slingsby, T. Torsney-Weir. C. Turkay, B. Bach, et al.', 'M. Chen, A. Abdul-Rahman, D. Archambault, J. Dykes, P. D. Ritsos, A. Slingsby, T. Torsney-Weir, C. Turkay, B. Bach, et al.' | replace: 'Borgo, Rita, L. Micallef', 'Rita Borgo, L. Micallef' %}
+        {% assign author_names = authors_source | replace: ' & ', ', ' | split: ',' %}
+        {% for author in author_names %}
+          {% assign clean_author = author | strip | remove_first: 'and ' %}
+          {% if clean_author == 'et al.' %}
+            {{- clean_author | escape -}}
+          {% else %}
+            {% assign name_parts = clean_author | split: ' ' %}
+            {% assign surname = name_parts | last %}
+            {% assign name_prefix = name_parts | slice: -2, 1 | first %}
+            {% assign name_prefix_two = name_parts | slice: -3, 1 | first %}
+            {% if name_prefix == 'von' or name_prefix == 'van' or name_prefix == 'de' or name_prefix == 'del' or name_prefix == 'da' or name_prefix == 'dos' or name_prefix == 'das' or name_prefix == 'der' or name_prefix == 'den' or name_prefix == 'di' or name_prefix == 'du' or name_prefix == 'la' or name_prefix == 'le' or name_prefix == 'ter' or name_prefix == 'ten' %}
+              {% assign surname = name_prefix | append: ' ' | append: surname %}
+            {% elsif surname == 'Riche' and name_prefix == 'Henry' %}
+              {% assign surname = 'Henry Riche' %}
+            {% elsif surname == 'León' and name_prefix == 'Molina' %}
+              {% assign surname = 'Molina León' %}
+            {% elsif surname == 'Camporro' and name_prefix == 'Fernández' %}
+              {% assign surname = 'Fernández Camporro' %}
+            {% elsif surname == 'Freitas' and name_prefix == 'Sasso' and name_prefix_two == 'Dal' %}
+              {% assign surname = 'Dal Sasso Freitas' %}
+            {% endif %}
+            {{- surname | escape -}}
+          {% endif %}
+          {%- unless forloop.last -%}, {% endunless -%}
+        {%- endfor -%}.
+      </span><br />
+      <span class="publication-venue"><i>{{ include.item.journal_conf }} ({{ include.item.year }})</i></span><br />
       {% if include.item.awards %}
       <span class="publication-award">{{ include.item.awards }}</span><br />
       {% endif %}
