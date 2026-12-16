@@ -1,0 +1,19 @@
+---
+layout: default
+---
+
+<main class="home-main">
+  <section class="home-projects home-section-layout">
+    <h1>Projects</h1>
+    <div class="home-section-content">{% include project-list.html %}</div>
+  </section>
+
+  <section class="home-publications home-section-layout">
+    <aside class="home-topic-sidebar" aria-label="Publication topics">
+      <h1 id="publications-title">Publications</h1>
+      <p class="publication-filter-hint">Select a topic to filter publications.</p>
+      {% include topic-filter.html %}
+    </aside>
+    <div class="home-publication-content">{% include publication-card-list.html %}</div>
+  </section>
+</main>

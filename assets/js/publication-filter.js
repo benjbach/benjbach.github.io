@@ -22,7 +22,7 @@
 
   const updatePublicationVisibility = () => {
     yearGroups.forEach((group) => {
-      const yearHeading = group.querySelector("h2");
+      const yearHeading = group.querySelector(".publication-year-heading");
       if (yearHeading) yearHeading.hidden = selectedTags.length > 0;
 
       let visiblePublications = 0;

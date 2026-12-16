@@ -1,0 +1,7 @@
+<div class="publication-year" data-publication-year="all">
+  <div class="home-publication-grid">
+    {% for item in site.data.publications %}
+      {% include publication-card.html item=item %}
+    {% endfor %}
+  </div>
+</div>

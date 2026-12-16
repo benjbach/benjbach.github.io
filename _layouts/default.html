@@ -13,7 +13,31 @@
     <![endif]-->
   </head>
   <body>
-    <div class="wrapper{% if page.topic_filter %} topic-workspace{% endif %}">
+    <div class="wrapper{% if page.home_layout %} home-wrapper{% elsif page.topic_filter %} topic-workspace{% endif %}">
+      {% if page.home_layout %}
+      <header class="home-header">
+        <div class="home-profile">
+          <img src="/design/bach.png" alt="Benjamin Bach" />
+          <div class="home-identity"><p><b>Benjamin Bach</b><br />PhD, HDR</p></div>
+          <p>
+            <b>Senior Researcher /<br />Directeur de Recherche</b><br />
+            Inria, France<br />
+            <a href="https://bivwac.fr">Bivwac team</a><br />
+            200 Av. de la vieille Tour<br />
+            33400 Talence, France
+          </p>
+        </div>
+        <div class="home-summary">
+          <h1>Researcher in Data Visualization</h1>
+          <p>
+            Benjamin is a researcher in <b>data visualization and human-computer interaction</b>. His research focuses on making data visualization more effective and usable, including creating and evaluating interactive visualizations for complex datasets such as networks and temporal data, and finding effective ways to communicate data. His work includes interdisciplinary collaborations with researchers in neuroscience, history, economics, archaeology, law, and biology, as well as organizations such as NASA and the Edinburgh Climate Change Institute.
+          </p>
+          <p>
+            He was named <b>Significant New Researcher</b> by IEEE VIS (2021) and <b>Eurographics Young Researcher</b> (2019). His PhD received a VGTC <b>Best Thesis honorable mention</b> (2014). <a href="{{ '/bach.html' | relative_url }}">More about</a>.
+          </p>
+        </div>
+      </header>
+      {% else %}
       <header>
         <p><img style="border-radius: 50%" 
           src="/design/bach.png" 
@@ -51,7 +75,10 @@
      
 
       </header>
-      {% if page.topic_filter %}
+      {% endif %}
+      {% if page.home_layout %}
+      {{ content }}
+      {% elsif page.topic_filter %}
       <div class="topic-panels">
         <div class="topics-panel">
           <h1>Projects</h1>

@@ -1,7 +1,7 @@
 {% assign grouped = site.data.publications | group_by: 'year' %}
 {% for yr in grouped %}
 <div class="publication-year" data-publication-year="{{ yr.name | escape }}">
-<h2>{{ yr.name }}</h2>
+<h2 class="publication-year-heading">{{ yr.name }}</h2>
 {% for item in yr.items %}
 {% include publication.html item=item %}
 {% endfor %}

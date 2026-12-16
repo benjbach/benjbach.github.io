@@ -1,0 +1,44 @@
+{% assign venue = include.item.journal_conf | downcase %}
+{% assign conference_label = include.item.journal_conf | split: '(' | first | strip | truncate: 24 %}
+{% if venue contains 'tvcg' or venue contains 'tcvg' or venue contains 'transactions on visualization' or venue contains 'transactions on visualisation' %}
+  {% assign conference_label = 'IEEE TVCG' %}
+{% elsif venue contains 'chi' or venue contains 'human factors in computing systems' or venue contains 'human factors in information systems' %}
+  {% assign conference_label = 'ACM CHI' %}
+{% elsif venue contains 'eurovis' or venue contains 'eurographics conference on visualization' or venue contains 'eurographics conference on visualisation' or venue contains 'computer graphics forum' or venue contains 'computer & graphics' %}
+  {% assign conference_label = 'IEEE/CGF EuroVis' %}
+{% elsif venue contains 'pacific vis' %}
+  {% assign conference_label = 'IEEE PacificVis' %}
+{% elsif venue contains 'ieee vis' or venue contains 'eduvis' or venue contains 'vis activities' %}
+  {% assign conference_label = 'IEEE VIS' %}
+{% elsif venue contains 'ieee vr' %}
+  {% assign conference_label = 'IEEE VR' %}
+{% elsif venue contains 'avi' %}
+  {% assign conference_label = 'AVI' %}
+{% elsif venue contains 'computer-human interaction' %}
+  {% assign conference_label = 'ACM TOCHI' %}
+{% elsif venue contains 'computer graphics and applications' %}
+  {% assign conference_label = 'IEEE CG&A' %}
+{% endif %}
+<article class="pubWrapper publication-card" data-publication-tags="{{ include.item.tags | escape }}" tabindex="0">
+  <div class="publication-card-image">
+    {% if include.item.img %}
+      {% if include.item.paperlink %}<a href="{{ include.item.paperlink | escape }}" target="_blank" rel="noopener">{% endif %}
+      <img src="{{ '/figures/' | append: include.item.img | relative_url }}" alt="{{ include.item.img_alt | default: include.item.title | escape }}" loading="lazy" />
+      {% if include.item.paperlink %}</a>{% endif %}
+    {% endif %}
+  </div>
+  <div class="publication-card-content">
+    <h2 class="publication-title">{{ include.item.title | escape }}</h2>
+    {% include publication-authors.html item=include.item class_name="publication-card-authors" %}
+    <div class="publication-card-tags">
+      <span class="conference-tag" title="{{ include.item.journal_conf | escape }}">{{ conference_label | escape }}</span>
+      <span class="year-tag">{{ include.item.year | escape }}</span>
+      {% if include.item.awards %}<span class="publication-award">{{ include.item.awards | escape }}</span>{% endif %}
+    </div>
+    <div class="publication-card-links">
+      {% if include.item.paperlink %}<a href="{{ include.item.paperlink | escape }}" target="_blank" rel="noopener">Paper</a>{% endif %}
+      {% if include.item.weblink %}<a href="{{ include.item.weblink | escape }}" target="_blank" rel="noopener">Web</a>{% endif %}
+      {% if include.item.videolink %}<a href="{{ include.item.videolink | escape }}" target="_blank" rel="noopener">Video</a>{% endif %}
+    </div>
+  </div>
+</article>
