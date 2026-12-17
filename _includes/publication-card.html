@@ -28,7 +28,9 @@
     {% endif %}
   </div>
   <div class="publication-card-content">
-    <h2 class="publication-title">{{ include.item.title | escape }}</h2>
+    <h2 class="publication-title">
+      {% if include.item.paperlink %}<a class="publication-title-link" href="{{ include.item.paperlink | escape }}" target="_blank" rel="noopener">{{ include.item.title | escape }}</a>{% else %}{{ include.item.title | escape }}{% endif %}
+    </h2>
     {% include publication-authors.html item=include.item class_name="publication-card-authors" %}
     <div class="publication-card-tags">
       <span class="conference-tag" title="{{ include.item.journal_conf | escape }}">{{ conference_label | escape }}</span>
