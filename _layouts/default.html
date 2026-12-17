@@ -81,17 +81,6 @@
       {% endif %}
       {% if page.home_layout %}
       {{ content }}
-      {% elsif page.topic_filter %}
-      <div class="topic-panels">
-        <div class="topics-panel">
-          <h1>Projects</h1>
-          <p>Lists current and past projects, research topics, and highlights. Click on a title to filter the publications on the right.</p>
-          {% include project-list.html %}
-        </div>
-        <div class="publications-panel">
-          {{ content }}
-        </div>
-      </div>
       {% else %}
       <section>
         {{ content }}
