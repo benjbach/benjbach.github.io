@@ -365,6 +365,16 @@ img[alt~="people"] {
 	object-fit: cover;
 }
 
+.home-profile { padding-top: 2rem; }
+
+.home-inria-logo {
+	display: block;
+	width: auto;
+	height: 30px;
+	max-width: 100%;
+	margin-top: 0.9rem;
+}
+
 .home-identity p {
 	margin-bottom: 0;
 	font-size: 1.15rem;
@@ -380,7 +390,7 @@ img[alt~="people"] {
 .home-contact p { margin: 0; }
 
 .home-contact {
-	padding-top: calc(2rem + 3.5rem);
+	padding-top: calc(2rem + 2.5rem);
 }
 
 .home-summary {
@@ -706,6 +716,7 @@ section {
 
 	.home-contact,
 	.home-summary { padding-top: 0; }
+	.home-profile { padding-top: 0; }
 
 	.home-section-layout {
 		grid-template-columns: minmax(0, 1fr);
